@@ -105,6 +105,15 @@ export const seedContent: Content = {
       uploadedAt: "2026-11-23T07:40:00.000Z",
     },
     {
+      id: "doc-statuto",
+      title: "Statuto",
+      description: "Il testo dello statuto, da leggere o da stampare.",
+      category: "statuto",
+      file: "statuto.pdf",
+      originalName: "statuto.pdf",
+      uploadedAt: "2026-11-23T10:20:00.000Z",
+    },
+    {
       id: "doc-adesione",
       title: "Domanda di adesione",
       description: "Modulo per chiedere di entrare nel consorzio.",
