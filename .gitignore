@@ -4,6 +4,7 @@ data/uploads
 data/content.json
 data/admin.json
 data/secret.key
+data/mail.json
 *.log
 .env
 .env*.local
@@ -11,3 +12,4 @@ data/secret.key
 tsconfig.tsbuildinfo
 Materiale per sito internet
 *.url
+.env*

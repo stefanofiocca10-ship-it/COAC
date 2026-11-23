@@ -12,9 +12,11 @@ import {
   verifyPassword,
   writeAdmin,
 } from "@/lib/auth";
-import { checked, clean } from "@/lib/format";
+import { checked, clean, isEmail } from "@/lib/format";
 import { removeStored, saveUpload } from "@/lib/files";
-import { updateContent } from "@/lib/store";
+import { testMailbox } from "@/lib/mail";
+import { writeMailPassword } from "@/lib/mailbox";
+import { readContent, updateContent } from "@/lib/store";
 import type { DocCategory, MediaItem } from "@/lib/types";
 
 function dateOf(value: FormDataEntryValue | null) {
@@ -366,6 +368,23 @@ export async function deleteMessage(formData: FormData) {
     content.messages = content.messages.filter((item) => item.id !== id);
   });
   go("/admin/messaggi");
+}
+
+export async function saveMailPassword(formData: FormData) {
+  await requireAdmin();
+  if (formData.get("rimuovi")) {
+    await writeMailPassword("");
+    redirect("/admin/posta?tolto=1");
+  }
+  const content = await readContent();
+  const email = content.contacts.email.trim();
+  if (!isEmail(email)) go("/admin/posta", "Prima indicate l'email del consorzio nella pagina Testi.");
+  const password = String(formData.get("password") ?? "").replace(/\s+/g, "");
+  if (password.length < 8) go("/admin/posta", "Incollate tutta la password per le app creata da Microsoft.");
+  const check = await testMailbox(email, password);
+  if (!check.ok) go("/admin/posta", check.error);
+  await writeMailPassword(password);
+  go("/admin/posta");
 }
 
 export async function changeAccess(formData: FormData) {

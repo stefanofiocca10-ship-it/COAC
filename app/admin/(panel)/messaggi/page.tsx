@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { Saved } from "@/components/Blocks";
-import { formatWhen } from "@/lib/format";
+import { formatWhen, isEmail } from "@/lib/format";
+import { mailIsActive } from "@/lib/mailbox";
 import { readContent } from "@/lib/store";
 import { deleteMessage, markMessage } from "../../actions";
 
@@ -12,10 +14,21 @@ export default async function AdminMessaggi({
 }) {
   const query = await searchParams;
   const content = await readContent();
+  const mail = isEmail(content.contacts.email) && (await mailIsActive());
   return (
     <>
       <h1>Messaggi</h1>
-      <p className="intro">Qui arrivano i messaggi dei contatti e le richieste di donazione.</p>
+      <p className="intro">
+        Qui arrivano i messaggi dei contatti e le richieste di donazione.
+        {mail ? (
+          ` Una copia arriva anche a ${content.contacts.email}.`
+        ) : (
+          <>
+            {" "}
+            Per riceverli anche nella casella, aprite <Link href="/admin/posta">Posta</Link>.
+          </>
+        )}
+      </p>
       <Saved on={query.salvato === "1"} />
       {query.errore ? <p className="banner bad">{query.errore}</p> : null}
       {content.messages.length === 0 ? <p>Non è ancora arrivato nessun messaggio.</p> : null}

@@ -17,6 +17,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     ["/admin/documenti", "Documenti"],
     ["/admin/media", "Foto e video"],
     ["/admin/messaggi", unread ? `Messaggi (${unread})` : "Messaggi"],
+    ["/admin/posta", "Posta"],
     ["/admin/accesso", "Password"],
   ];
   return (

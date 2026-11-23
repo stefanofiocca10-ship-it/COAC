@@ -3,6 +3,7 @@ import { del, get, issueSignedToken, presignUrl, put, type IssuedSignedToken } f
 export const contentPath = "coac/content.json";
 export const adminPath = "coac/admin.json";
 export const secretPath = "coac/secret.txt";
+export const mailPath = "coac/mail.json";
 
 export function blobEnabled() {
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
