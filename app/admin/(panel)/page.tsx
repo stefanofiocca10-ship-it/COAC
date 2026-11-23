@@ -35,8 +35,8 @@ export default async function AdminHome() {
         <Link className="tile" href="/admin/posta">
           <strong>Posta</strong>
           {mail
-            ? "I moduli arrivano anche nella casella del consorzio."
-            : "Incollate la password per attivare l’invio delle mail."}
+            ? "I messaggi del sito arrivano nella casella."
+            : "Da fare una volta: attivare l’arrivo delle mail."}
         </Link>
       </div>
     </>

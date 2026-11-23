@@ -1,10 +1,59 @@
 import Link from "next/link";
+import { MailPasswordField } from "@/components/MailPasswordField";
 import { isEmail } from "@/lib/format";
 import { mailIsActive } from "@/lib/mailbox";
 import { readContent } from "@/lib/store";
 import { saveMailPassword } from "../../actions";
 
 export const dynamic = "force-dynamic";
+
+function Guide({ email }: { email: string }) {
+  return (
+    <div className="mail-guide">
+      <p className="mail-once">Si fa una volta sola. Poi i messaggi partono da soli.</p>
+      <article className="mail-step">
+        <p className="mail-num">1</p>
+        <h2>Aprite Microsoft</h2>
+        <div className="mail-body">
+          <p>Entrate con questa casella:</p>
+          <p className="mail-address">{email}</p>
+          <a className="button dark" href="https://account.microsoft.com/security" target="_blank" rel="noreferrer">
+            Apri la pagina Microsoft
+          </a>
+        </div>
+      </article>
+      <article className="mail-step">
+        <p className="mail-num">2</p>
+        <h2>Create la password del sito</h2>
+        <div className="mail-body">
+          <ol className="mail-points">
+            <li>Se Microsoft chiede una conferma sul telefono, seguitela.</li>
+            <li>Aprite «Opzioni di sicurezza avanzate».</li>
+            <li>Cercate «Password per le app».</li>
+            <li>Premete «Crea una nuova password per l’app».</li>
+            <li>Come nome scrivete Sito COAC.</li>
+            <li>Copiate tutta la password che compare. Ha l’aspetto di «abcd efgh ijkl mnop».</li>
+          </ol>
+          <p>Nel campo del passo 3 va questa password nuova.</p>
+          <p>Se «Password per le app» non compare, attivate prima «Verifica in due passaggi» e ripetete questo passo.</p>
+        </div>
+      </article>
+      <article className="mail-step">
+        <p className="mail-num">3</p>
+        <h2>Incollatela e salvate</h2>
+        <div className="mail-body">
+          <p>Gli spazi si possono lasciare. Il sito li sistema.</p>
+          <form action={saveMailPassword}>
+            <MailPasswordField />
+            <button className="button dark" type="submit">
+              Salva e attiva l’invio
+            </button>
+          </form>
+        </div>
+      </article>
+    </div>
+  );
+}
 
 export default async function AdminPosta({
   searchParams,
@@ -20,33 +69,27 @@ export default async function AdminPosta({
     <>
       <h1>Posta</h1>
       <p className="intro">
-        Chi compila un modulo sul sito non apre un programma di posta. Il messaggio arriva da solo nella casella del
-        consorzio
-        {ready ? (
-          <>
-            {" "}
-            <a href={`mailto:${email}`}>{email}</a>
-          </>
-        ) : null}
-        . Una copia resta anche in Messaggi.
+        Quando qualcuno scrive dal sito, il messaggio arriva nella casella del consorzio. Chi scrive resta sulla pagina e
+        non apre un programma di posta.
       </p>
       {active ? (
         <p className="banner" role="status">
-          L’invio è attivo. I moduli Contatti e Donazioni spediscono da soli.
+          La posta funziona. I moduli Contatti e Donazioni arrivano a {email}. Per rispondere, usate il tasto rispondi di
+          quella mail.
         </p>
-      ) : (
+      ) : ready ? (
         <p className="panel" role="status">
-          Per attivare l’invio, seguite i passi e incollate la password per le app.
+          La posta è ancora da attivare. Seguite i tre passi qui sotto.
         </p>
-      )}
+      ) : null}
       {query.salvato === "1" ? (
         <p className="banner" role="status">
-          Password salvata. I prossimi moduli arrivano nella casella.
+          Fatto. Da questo momento i moduli arrivano nella casella. Una copia resta anche in Messaggi.
         </p>
       ) : null}
       {query.tolto === "1" ? (
         <p className="banner" role="status">
-          Invio disattivato. I moduli restano solo in Messaggi.
+          Invio fermato. I moduli restano in Messaggi. Per riaccenderlo, ripetete i tre passi.
         </p>
       ) : null}
       {query.errore ? (
@@ -55,50 +98,31 @@ export default async function AdminPosta({
         </p>
       ) : null}
       {!ready ? (
-        <p>
-          Prima scrivete l’email del consorzio nella pagina <Link href="/admin/testi">Testi</Link>.
-        </p>
-      ) : (
-        <>
-          <h2>Come ottenere la password</h2>
-          <ol className="steps">
-            <li>
-              Aprite{" "}
-              <a href="https://account.microsoft.com/security" target="_blank" rel="noreferrer">
-                la pagina di sicurezza Microsoft
-              </a>{" "}
-              ed entrate con {email}.
-            </li>
-            <li>Attivate la verifica in due passaggi, se non è già attiva. Senza quella, Microsoft non crea la password del sito.</li>
-            <li>Aprite «Opzioni di sicurezza avanzate».</li>
-            <li>Nella sezione «Password per le app» scegliete «Crea una nuova password per l’app».</li>
-            <li>Come nome scrivete Sito COAC.</li>
-            <li>Microsoft mostra una password a gruppi di lettere. Copiatela tutta.</li>
-            <li>Incollatela nel campo qui sotto e premete Salva e attiva.</li>
-          </ol>
-          <p>
-            Il sito prova subito la password con Microsoft. Se è quella giusta, da questo momento ogni modulo parte da solo.
-            Rispondendo alla mail si scrive direttamente a chi ha compilato il modulo. La password della casella, quella con
-            cui si apre la posta, qui non funziona.
-          </p>
-          <form action={saveMailPassword} className="admin-card">
-            <div className="field">
-              <label htmlFor="password">Password per le app</label>
-              <input id="password" name="password" type="password" autoComplete="off" required maxLength={80} />
+        <div className="mail-guide">
+          <article className="mail-step">
+            <p className="mail-num">1</p>
+            <h2>Manca l’indirizzo</h2>
+            <div className="mail-body">
+              <p>Scrivete l’email del consorzio nella pagina Testi, poi tornate qui.</p>
+              <Link className="button dark" href="/admin/testi">
+                Vai ai Testi
+              </Link>
             </div>
-            <button className="button dark" type="submit">
-              Salva e attiva
+          </article>
+        </div>
+      ) : active ? (
+        <details className="mail-again" open={query.errore ? true : undefined}>
+          <summary>Cambiare la password o fermare l’invio</summary>
+          <Guide email={email} />
+          <form action={saveMailPassword}>
+            <input type="hidden" name="rimuovi" value="1" />
+            <button className="button-quiet" type="submit">
+              Ferma l’invio
             </button>
           </form>
-          {active ? (
-            <form action={saveMailPassword} style={{ marginTop: "0.8rem" }}>
-              <input type="hidden" name="rimuovi" value="1" />
-              <button className="button-quiet" type="submit">
-                Disattiva l’invio
-              </button>
-            </form>
-          ) : null}
-        </>
+        </details>
+      ) : (
+        <Guide email={email} />
       )}
     </>
   );

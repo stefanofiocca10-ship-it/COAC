@@ -378,9 +378,9 @@ export async function saveMailPassword(formData: FormData) {
   }
   const content = await readContent();
   const email = content.contacts.email.trim();
-  if (!isEmail(email)) go("/admin/posta", "Prima indicate l'email del consorzio nella pagina Testi.");
+  if (!isEmail(email)) go("/admin/posta", "Scrivete prima l'email del consorzio nella pagina Testi.");
   const password = String(formData.get("password") ?? "").replace(/\s+/g, "");
-  if (password.length < 8) go("/admin/posta", "Incollate tutta la password per le app creata da Microsoft.");
+  if (password.length < 8) go("/admin/posta", "Il campo è troppo corto. Incollate tutta la password del passo 2.");
   const check = await testMailbox(email, password);
   if (!check.ok) go("/admin/posta", check.error);
   await writeMailPassword(password);

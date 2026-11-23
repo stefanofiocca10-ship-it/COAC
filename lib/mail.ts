@@ -24,12 +24,12 @@ type Smtp = {
 function explain(error: unknown) {
   const text = error instanceof Error ? error.message : "";
   if (/535|auth|invalid login|credentials/i.test(text)) {
-    return "Microsoft non ha accettato la password. Incollate la password per le app, non quella con cui aprite la posta.";
+    return "Questa password non è stata accettata. Incollate quella appena creata al passo 2, tutta intera.";
   }
   if (/timeout|ECONN|ENOTFOUND|ETIMEDOUT|ESOCKET/i.test(text)) {
-    return "Il server di posta non risponde. Riprovate tra qualche minuto.";
+    return "Microsoft non risponde. Attendete un minuto e premete di nuovo Salva e attiva l’invio.";
   }
-  return "La password non ha attivato l'invio. Controllate di aver copiato tutta la password per le app.";
+  return "Copiate di nuovo la password del passo 2, dall’inizio alla fine, e riprovate.";
 }
 
 async function settings(mailbox: string, passOverride?: string): Promise<Smtp | null> {

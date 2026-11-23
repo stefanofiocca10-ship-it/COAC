@@ -25,7 +25,7 @@ export default async function AdminMessaggi({
         ) : (
           <>
             {" "}
-            Per riceverli anche nella casella, aprite <Link href="/admin/posta">Posta</Link>.
+            Per riceverli anche per mail, aprite <Link href="/admin/posta">Posta</Link> e seguite i tre passi.
           </>
         )}
       </p>
