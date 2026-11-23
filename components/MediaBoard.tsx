@@ -1,11 +1,24 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 type Photo = { src: string; alt: string; caption: string };
 type Clip = { src: string; caption: string; poster?: string; type: string };
 
-export function MediaBoard({ photos, videos }: { photos: Photo[]; videos: Clip[] }) {
+export function MediaBoard({
+  photos,
+  videos,
+  headed = true,
+  moreHref,
+  moreLabel,
+}: {
+  photos: Photo[];
+  videos: Clip[];
+  headed?: boolean;
+  moreHref?: string;
+  moreLabel?: string;
+}) {
   const [current, setCurrent] = useState(0);
   const clip = videos[current];
 
@@ -13,11 +26,13 @@ export function MediaBoard({ photos, videos }: { photos: Photo[]; videos: Clip[]
 
   return (
     <section className="wrap media-board" id="galleria">
-      <div className="section-head">
-        <p className="kicker">Il territorio</p>
-        <h2>Foto e video</h2>
-        <p className="intro">Sono raccolti qui. Toccate una foto per vederla a schermo intero.</p>
-      </div>
+      {headed ? (
+        <div className="section-head">
+          <p className="kicker">Il territorio</p>
+          <h2>Foto e video</h2>
+          <p className="intro">Una scelta delle immagini. Toccate una foto per vederla a schermo intero.</p>
+        </div>
+      ) : null}
       {photos.length > 0 ? (
         <div className="album">
           {photos.map((photo) => (
@@ -50,6 +65,13 @@ export function MediaBoard({ photos, videos }: { photos: Photo[]; videos: Clip[]
             <p className="caption">{clip.caption}</p>
           ) : null}
         </div>
+      ) : null}
+      {moreHref && moreLabel ? (
+        <p className="actions">
+          <Link className="button dark" href={moreHref}>
+            {moreLabel}
+          </Link>
+        </p>
       ) : null}
     </section>
   );

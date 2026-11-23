@@ -76,6 +76,8 @@ export default async function HomePage() {
             poster: hero ? mediaUrl(hero) : undefined,
             type: item.file.endsWith(".webm") ? "video/webm" : "video/mp4",
           }))}
+          moreHref="/foto"
+          moreLabel="Tutte le foto e i video"
         />
 
         <section className="wrap">

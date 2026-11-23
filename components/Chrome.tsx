@@ -5,6 +5,7 @@ import { AlpineScene } from "./AlpineScene";
 const links = [
   ["/", "Home"],
   ["/avvisi", "Avvisi"],
+  ["/foto", "Foto e video"],
   ["/regolamento", "Regolamento"],
   ["/documenti", "Documenti"],
   ["/donazioni", "Donazioni"],
