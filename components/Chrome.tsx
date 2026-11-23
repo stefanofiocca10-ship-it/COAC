@@ -34,6 +34,9 @@ export async function SiteHeader() {
               {label}
             </Link>
           ))}
+          <Link className="nav-admin" href="/admin">
+            Area riservata
+          </Link>
         </div>
       </nav>
       <AlpineScene variant="header" />

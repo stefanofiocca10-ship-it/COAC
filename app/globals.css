@@ -232,6 +232,26 @@ p { margin: 0 0 0.9rem; }
   }
   .nav a:hover::after, .nav a:focus-visible::after { transform: scaleX(1); }
 }
+.nav a.nav-admin {
+  margin: 0.75rem 1rem;
+  border: 2px solid var(--cream);
+  border-radius: 12px;
+  background: var(--moss);
+  color: var(--cream);
+  text-align: center;
+}
+.nav a.nav-admin::after { display: none; }
+.nav a.nav-admin:hover, .nav a.nav-admin:focus-visible {
+  background: var(--cream);
+  color: var(--forest);
+}
+@media (min-width: 980px) {
+  .nav a.nav-admin, .nav-toggle:checked ~ .nav a.nav-admin {
+    margin: 0 0 0 auto;
+    border: 2px solid var(--cream);
+    border-radius: 999px;
+  }
+}
 
 .hero {
   position: relative;
