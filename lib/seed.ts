@@ -3,7 +3,7 @@ import type { Content } from "./types";
 export const seedContent: Content = {
   siteName: "C.O.A.C.",
   siteFullName: "Consorzio Opere Agrarie Cravegna",
-  tagline: "Dal 1967, la strada e l’acqua degli alpeggi di Cravegna.",
+  tagline: "Passione per il nostro territorio dal 1967.",
   aboutTitle: "La nostra storia",
   about:
     "Il Consorzio Opere Agrarie Cravegna, il C.O.A.C., nasce dall’idea di alcuni cittadini di Cravegna. Lo scopo è servire il paese e rendere più accessibili i territori e gli alpeggi.\n\nNel 1929 il Comune di Cravegna è stato unito al Comune di Crodo. Molti cittadini non erano d’accordo. Negli anni subito dopo è rimasto un vuoto di gestione, in una realtà già complicata. Da lì è nato l’interesse comune a favorire lo sviluppo del territorio di Cravegna.\n\nA volere il consorzio sono stati soprattutto gli allevatori e le piccole aziende agricole, insieme a imprese e privati cittadini. Nel 1967, da un pugno di «Calüs», gli abitanti di Cravegna, è nato il consorzio del paese. I soci si sono susseguiti. Dopo sacrifici economici e di fatica, e opere di grande complessità in un territorio impervio, si è arrivati al consorzio che conosciamo oggi.\n\nGrazie all’impegno degli amministratori locali e dei privati cittadini, il consorzio ha ricevuto contributi a fondo perduto. Hanno permesso di costruire la strada che serve quasi tutti gli alpeggi nella parte alta di Cravegna, e un acquedotto alimentato da sorgenti naturali.\n\nL’intento non è solo mantenere e migliorare ciò che, con fatica, hanno fatto i predecessori. Quando è possibile, il consorzio vuole anche estendere e perfezionare i servizi in altre parti del territorio di Cravegna.",
