@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Ridge, SiteFooter, SiteHeader } from "@/components/Chrome";
+import { SiteFooter, SiteHeader } from "@/components/Chrome";
 import { NoticeCard } from "@/components/Blocks";
 import { MediaBoard } from "@/components/MediaBoard";
 import { paragraphs } from "@/lib/format";
@@ -52,7 +52,7 @@ export default async function HomePage() {
               </Link>
             </p>
           </div>
-          <div>
+          <div className="story">
             <div className="section-head">
               <p className="kicker">Su di noi</p>
               <h2>{content.aboutTitle}</h2>
@@ -63,7 +63,6 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <Ridge />
         <MediaBoard
           photos={gallery.map((item) => ({
             src: mediaUrl(item),

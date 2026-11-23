@@ -1,16 +1,7 @@
 import Link from "next/link";
 import { readContent } from "@/lib/store";
 import { AlpineScene } from "./AlpineScene";
-
-const links = [
-  ["/", "Home"],
-  ["/avvisi", "Avvisi"],
-  ["/foto", "Foto e video"],
-  ["/regolamento", "Regolamento"],
-  ["/documenti", "Documenti"],
-  ["/donazioni", "Donazioni"],
-  ["/contatti", "Contatti"],
-];
+import { SiteNav } from "./SiteNav";
 
 export async function SiteHeader() {
   const content = await readContent();
@@ -27,18 +18,7 @@ export async function SiteHeader() {
           <span className="close-label">Chiudi</span>
         </label>
       </div>
-      <nav className="nav" aria-label="Pagine del sito">
-        <div className="nav-sheet">
-          {links.map(([href, label]) => (
-            <Link key={href} href={href}>
-              {label}
-            </Link>
-          ))}
-          <Link className="nav-admin" href="/admin">
-            Area riservata
-          </Link>
-        </div>
-      </nav>
+      <SiteNav />
       <AlpineScene variant="header" />
     </header>
   );
