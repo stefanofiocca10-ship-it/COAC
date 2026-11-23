@@ -22,7 +22,7 @@ export default async function FotoPage() {
           <p className="kicker">Il territorio</p>
           <h1>Foto e video</h1>
           <p className="intro">
-            Qui ci sono tutte le foto e i video del consorzio. Toccate una foto per vederla a schermo intero.
+            Qui ci sono tutte le foto e i video del consorzio. Toccate una foto per vederla a schermo intero, poi passate alla successiva.
           </p>
           {images.length === 0 && videos.length === 0 ? <p>Non ci sono ancora foto o video.</p> : null}
         </section>
