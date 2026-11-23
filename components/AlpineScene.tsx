@@ -189,13 +189,21 @@ export function AlpineScene({ variant }: { variant: "header" | "ridge" }) {
         </g>
 
         {/* Crinali chiari / neve in quota */}
-        <g fill="#f3eadb" opacity="0.76">
-          <path d="M156 44 L176 55 L164 57 L154 51 Z" />
-          <path d="M338 26 L368 43 L352 46 L341 38 L332 42 Z" />
-          <path d="M678 22 L714 44 L696 46 L683 37 L670 41 Z" />
-          <path d="M888 38 L914 52 L900 54 L886 47 Z" />
-          <path d="M1026 28 L1060 48 L1043 50 L1030 41 L1019 45 Z" />
-          <path d="M1236 30 L1268 48 L1252 50 L1239 42 L1228 45 Z" />
+        <g fill="#f7f4ee">
+          <path d="M156 44 L178 58 L162 60 L150 52 Z" />
+          <path d="M338 26 L372 46 L352 49 L336 38 L328 44 Z" />
+          <path d="M536 46 L566 60 L548 62 L530 52 Z" />
+          <path d="M678 22 L720 48 L694 50 L676 36 L664 44 Z" />
+          <path d="M888 38 L918 56 L896 58 L880 46 Z" />
+          <path d="M1026 28 L1066 52 L1040 54 L1022 40 L1014 48 Z" />
+          <path d="M1236 30 L1274 52 L1248 54 L1230 40 L1222 48 Z" />
+          <path d="M1374 40 L1408 58 L1388 60 L1366 48 Z" />
+        </g>
+        <g fill="#ffffff">
+          <path d="M338 26 L358 38 L346 39 L334 32 Z" />
+          <path d="M678 22 L702 38 L684 39 L670 30 Z" />
+          <path d="M1026 28 L1050 42 L1034 43 L1020 34 Z" />
+          <path d="M1236 30 L1258 44 L1244 45 L1230 36 Z" />
         </g>
 
         {/* Versanti boscati color legno */}

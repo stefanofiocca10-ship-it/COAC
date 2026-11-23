@@ -88,7 +88,6 @@ p { margin: 0 0 0.9rem; }
   height: clamp(110px, 10.8vw, 178px);
   display: block;
 }
-.alpine-header svg { height: clamp(56px, 5.2vw, 84px); }
 .alpine-far {
   transform-box: fill-box;
   transform-origin: center bottom;
