@@ -14,8 +14,8 @@ import {
 } from "@/lib/auth";
 import { checked, clean, isEmail } from "@/lib/format";
 import { removeStored, saveUpload } from "@/lib/files";
-import { testMailbox } from "@/lib/mail";
-import { writeMailPassword } from "@/lib/mailbox";
+import { sendProbe, testMailbox } from "@/lib/mail";
+import { mailIsActive, markProbe, probeTooSoon, writeMailPassword } from "@/lib/mailbox";
 import { readContent, updateContent } from "@/lib/store";
 import type { DocCategory, MediaItem } from "@/lib/types";
 
@@ -384,7 +384,28 @@ export async function saveMailPassword(formData: FormData) {
   const check = await testMailbox(email, password);
   if (!check.ok) go("/admin/posta", check.error);
   await writeMailPassword(password);
+  const probe = await sendProbe(email, password);
+  if (!probe.ok) {
+    go("/admin/posta", "La password è salvata. La mail di prova non è partita: attendete un minuto e premete «Invia una mail di prova».");
+  }
+  await markProbe();
   go("/admin/posta");
+}
+
+export async function sendMailProbe() {
+  await requireAdmin();
+  const content = await readContent();
+  const email = content.contacts.email.trim();
+  if (!isEmail(email) || !(await mailIsActive())) {
+    go("/admin/posta", "Attivate prima la posta con i tre passi.");
+  }
+  if (await probeTooSoon()) {
+    go("/admin/posta", "La prova è appena partita. Attendete un momento prima di inviarne un’altra.");
+  }
+  const probe = await sendProbe(email);
+  if (!probe.ok) go("/admin/posta", probe.error);
+  await markProbe();
+  redirect("/admin/posta?prova=1");
 }
 
 export async function changeAccess(formData: FormData) {

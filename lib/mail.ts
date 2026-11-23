@@ -21,15 +21,19 @@ type Smtp = {
   from: string;
 };
 
-function explain(error: unknown) {
+function explain(error: unknown, setup: boolean) {
   const text = error instanceof Error ? error.message : "";
   if (/535|auth|invalid login|credentials/i.test(text)) {
-    return "Questa password non è stata accettata. Incollate quella appena creata al passo 2, tutta intera.";
+    return setup
+      ? "Questa password non è stata accettata. Incollate quella appena creata al passo 2, tutta intera."
+      : "La mail di prova non è partita. Rifate i tre passi e incollate una password nuova.";
   }
   if (/timeout|ECONN|ENOTFOUND|ETIMEDOUT|ESOCKET/i.test(text)) {
-    return "Microsoft non risponde. Attendete un minuto e premete di nuovo Salva e attiva l’invio.";
+    return "Microsoft non risponde. Attendete un minuto e riprovate.";
   }
-  return "Copiate di nuovo la password del passo 2, dall’inizio alla fine, e riprovate.";
+  return setup
+    ? "Copiate di nuovo la password del passo 2, dall’inizio alla fine, e riprovate."
+    : "La mail di prova non è partita. Riprovate tra un minuto.";
 }
 
 async function settings(mailbox: string, passOverride?: string): Promise<Smtp | null> {
@@ -67,7 +71,34 @@ export async function testMailbox(mailbox: string, password: string) {
     return { ok: true as const, error: "" };
   } catch (error) {
     console.error("Controllo posta non riuscito.", error instanceof Error ? error.message : error);
-    return { ok: false as const, error: explain(error) };
+    return { ok: false as const, error: explain(error, true) };
+  }
+}
+
+export async function sendProbe(mailbox: string, password?: string) {
+  const to = mailbox.trim();
+  const smtp = await settings(to, password);
+  if (!smtp || !isEmail(to)) {
+    return { ok: false as const, error: "Attivate prima la posta con i tre passi." };
+  }
+  try {
+    await transport(smtp).sendMail({
+      from: smtp.from,
+      to,
+      subject: "Prova del sito COAC",
+      text: [
+        "Questa è una mail di prova del sito del consorzio.",
+        "",
+        "Se state leggendo questo messaggio, l’invio funziona.",
+        "I moduli Contatti e Donazioni arrivano allo stesso modo.",
+        "",
+        "Potete cancellare questa mail.",
+      ].join("\n"),
+    });
+    return { ok: true as const, error: "" };
+  } catch (error) {
+    console.error("Mail di prova non inviata.", error instanceof Error ? error.message : error);
+    return { ok: false as const, error: explain(error, false) };
   }
 }
 

@@ -687,6 +687,8 @@ textarea { min-height: 9rem; resize: vertical; }
 .mail-points { margin: 0.2rem 0 0.7rem; padding-left: 1.25rem; }
 .mail-points li { margin: 0 0 0.4rem; }
 .mail-pass { font-size: 1.2rem; letter-spacing: 0.04em; }
+.mail-probe { max-width: 40rem; margin: 0.2rem 0 1rem; }
+.mail-probe h2 { margin-bottom: 0.35rem; }
 .mail-again { max-width: 40rem; margin-top: 0.4rem; }
 .mail-again summary {
   cursor: pointer;

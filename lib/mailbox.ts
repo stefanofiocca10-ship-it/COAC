@@ -4,7 +4,7 @@ import { getSecret } from "./auth";
 import { dataDir, mailFile } from "./paths";
 import { blobEnabled, mailPath, readJsonBlob, writeJsonBlob } from "./remote";
 
-type StoredMail = { pass?: string };
+type StoredMail = { pass?: string; probeAt?: number };
 
 async function key() {
   return createHash("sha256").update(await getSecret()).digest();
@@ -54,8 +54,19 @@ export async function readMailPassword() {
 }
 
 export async function writeMailPassword(password: string) {
+  const current = await readStored();
   const pass = password ? await seal(password) : "";
-  await writeStored({ pass });
+  await writeStored({ pass, probeAt: password ? current?.probeAt : undefined });
+}
+
+export async function probeTooSoon() {
+  const stored = await readStored();
+  return Date.now() - (stored?.probeAt ?? 0) < 20_000;
+}
+
+export async function markProbe() {
+  const current = (await readStored()) ?? {};
+  await writeStored({ ...current, probeAt: Date.now() });
 }
 
 export async function mailIsActive() {

@@ -3,7 +3,7 @@ import { MailPasswordField } from "@/components/MailPasswordField";
 import { isEmail } from "@/lib/format";
 import { mailIsActive } from "@/lib/mailbox";
 import { readContent } from "@/lib/store";
-import { saveMailPassword } from "../../actions";
+import { saveMailPassword, sendMailProbe } from "../../actions";
 
 export const dynamic = "force-dynamic";
 
@@ -42,7 +42,7 @@ function Guide({ email }: { email: string }) {
         <p className="mail-num">3</p>
         <h2>Incollatela e salvate</h2>
         <div className="mail-body">
-          <p>Gli spazi si possono lasciare. Il sito li sistema.</p>
+          <p>Gli spazi si possono lasciare. Il sito li sistema. Appena il salvataggio riesce, nella casella arriva una mail di prova.</p>
           <form action={saveMailPassword}>
             <MailPasswordField />
             <button className="button dark" type="submit">
@@ -58,7 +58,7 @@ function Guide({ email }: { email: string }) {
 export default async function AdminPosta({
   searchParams,
 }: {
-  searchParams: Promise<{ salvato?: string; tolto?: string; errore?: string }>;
+  searchParams: Promise<{ salvato?: string; tolto?: string; prova?: string; errore?: string }>;
 }) {
   const query = await searchParams;
   const content = await readContent();
@@ -72,7 +72,7 @@ export default async function AdminPosta({
         Quando qualcuno scrive dal sito, il messaggio arriva nella casella del consorzio. Chi scrive resta sulla pagina e
         non apre un programma di posta.
       </p>
-      {active ? (
+      {active && !query.errore ? (
         <p className="banner" role="status">
           La posta funziona. I moduli Contatti e Donazioni arrivano a {email}. Per rispondere, usate il tasto rispondi di
           quella mail.
@@ -84,7 +84,14 @@ export default async function AdminPosta({
       ) : null}
       {query.salvato === "1" ? (
         <p className="banner" role="status">
-          Fatto. Da questo momento i moduli arrivano nella casella. Una copia resta anche in Messaggi.
+          Fatto. Nella casella è in arrivo una mail con oggetto «Prova del sito COAC». Se la vedete, anche i messaggi
+          scritti sul sito arrivano. Guardate anche nella posta indesiderata.
+        </p>
+      ) : null}
+      {query.prova === "1" ? (
+        <p className="banner" role="status">
+          Mail di prova inviata a {email}. Controllate la casella, anche la posta indesiderata. L’oggetto è «Prova del
+          sito COAC».
         </p>
       ) : null}
       {query.tolto === "1" ? (
@@ -111,7 +118,18 @@ export default async function AdminPosta({
           </article>
         </div>
       ) : active ? (
-        <details className="mail-again" open={query.errore ? true : undefined}>
+        <>
+          <form action={sendMailProbe} className="admin-card mail-probe">
+            <h2>Controllare che funzioni</h2>
+            <p>
+              Il tasto manda subito una mail di prova a {email}. Se arriva, anche le richieste scritte sui moduli del
+              sito arrivano.
+            </p>
+            <button className="button dark" type="submit">
+              Invia una mail di prova
+            </button>
+          </form>
+          <details className="mail-again">
           <summary>Cambiare la password o fermare l’invio</summary>
           <Guide email={email} />
           <form action={saveMailPassword}>
@@ -121,6 +139,7 @@ export default async function AdminPosta({
             </button>
           </form>
         </details>
+        </>
       ) : (
         <Guide email={email} />
       )}
