@@ -632,6 +632,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .site-footer .wrap { padding: 0; }
 .site-footer a { color: var(--cream); }
 .footer-grid { display: grid; gap: 1rem; }
+.footer-rights { margin: 0.2rem 0 0; }
 .tiny { font-size: 1rem; }
 
 .page-title { padding-top: 0.4rem; }
@@ -832,6 +833,7 @@ textarea.short { min-height: 4.2rem; }
   .mosaic .shot:first-child { grid-column: 1 / -1; }
   .tiles { grid-template-columns: repeat(3, 1fr); }
   .footer-grid { grid-template-columns: 1.4fr 1fr; }
+  .footer-rights { grid-column: 1 / -1; }
   .row-2 { grid-template-columns: 1fr 1fr; }
   .docs { grid-template-columns: 1fr 1fr; }
 }

@@ -42,6 +42,9 @@ export async function SiteFooter() {
         <p className="tiny">
           <Link href="/admin">Area riservata</Link>
         </p>
+        <p className="tiny footer-rights">
+          © 2026 {content.siteFullName}. I diritti del sito sono aggiornati al 2026 dal consorzio.
+        </p>
       </div>
     </footer>
   );
