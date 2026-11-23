@@ -25,8 +25,9 @@ const root = process.cwd();
 const uploadDir = path.join(root, "data", "uploads");
 const contentFile = path.join(root, "data", "content.json");
 
-if (!process.env.BLOB_READ_WRITE_TOKEN) {
-  console.error("Manca BLOB_READ_WRITE_TOKEN. Collegate il deposito e poi: npx vercel env pull .env.local");
+const blobReady = process.env.BLOB_READ_WRITE_TOKEN || (process.env.BLOB_STORE_ID && process.env.VERCEL_OIDC_TOKEN);
+if (!blobReady) {
+  console.error("Manca il collegamento al deposito. Eseguite: npx vercel env pull .env.local");
   process.exit(1);
 }
 if (!fs.existsSync(contentFile)) {
