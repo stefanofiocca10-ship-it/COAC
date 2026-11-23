@@ -1,0 +1,7 @@
+Materiale per sito internet
+data/uploads
+data/content.json
+data/admin.json
+data/secret.key
+.git
+.env*.local
