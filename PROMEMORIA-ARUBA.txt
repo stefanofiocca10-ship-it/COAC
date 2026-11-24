@@ -1,0 +1,63 @@
+Promemoria per il primo caricamento su Aruba
+Consorzio Opere Agrarie Cravegna
+
+Caricare la prima volta
+-----------------------
+src
+scripts
+contenuti
+package.json
+package-lock.json
+next.config.ts
+tsconfig.json
+next-env.d.ts
+
+La cartella contenuti va caricata solo questa prima volta.
+Dentro ci sono testi, avvisi, foto, documenti e la password dell'area riservata.
+Dopo, quando si aggiorna il sito, contenuti non si tocca piu.
+
+Non caricare
+------------
+node_modules
+.next
+.vercel
+aggiornamento
+Materiale per sito internet
+.env.local
+.gitignore
+.vercelignore
+LEGGIMI.txt
+Collegamento sito COAC.url
+tsconfig.tsbuildinfo
+
+node_modules e .next si ricreano sul server, non si copiano dal computer.
+Materiale per sito internet sono gli originali grossi: le foto gia pronte sono in contenuti.
+.env.local resta sul computer: contiene chiavi di Vercel e della posta, non serve ad Aruba.
+
+Tutto cio che c'e nella cartella del progetto
+----------------------------------------------
+src                          si, prima volta e anche gli aggiornamenti
+scripts                      si, prima volta e anche gli aggiornamenti
+contenuti                    si, solo la prima volta
+package.json                 si
+package-lock.json           si
+next.config.ts               si
+tsconfig.json                si
+next-env.d.ts                si
+node_modules                 no
+.next                        no
+.vercel                      no
+aggiornamento                no
+Materiale per sito internet  no
+.env.local                   no
+.gitignore                   no
+.vercelignore                no
+LEGGIMI.txt                  no
+Collegamento sito COAC.url  no
+tsconfig.tsbuildinfo         no
+
+Aggiornamenti successivi
+------------------------
+Dal computer del progetto si esegue: npm run aggiornamento
+Si carica solo il contenuto della cartella aggiornamento.
+La cartella contenuti che e gia sul server si lascia com'e.
