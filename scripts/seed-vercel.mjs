@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { put } from "@vercel/blob";
+import { get, put } from "@vercel/blob";
 
 function loadEnv(file) {
   if (!fs.existsSync(file)) return;
@@ -30,6 +30,21 @@ if (!blobReady) {
   console.error("Manca il collegamento al deposito. Eseguite: npx vercel env pull .env.local");
   process.exit(1);
 }
+
+const initial = process.argv.includes("--iniziale");
+let alreadyThere = false;
+try {
+  const existing = await get("coac/content.json", { access, useCache: false });
+  alreadyThere = Boolean(existing && existing.statusCode === 200 && existing.stream);
+} catch {
+  alreadyThere = false;
+}
+if (alreadyThere && !initial) {
+  console.log("Testi, avvisi, foto e messaggi degli amministratori sono già nel deposito.");
+  console.log("Non li sovrascrivo. Un aggiornamento del sito non tocca questi contenuti.");
+  process.exit(0);
+}
+
 if (!fs.existsSync(contentFile)) {
   console.error("Manca data/content.json. Avviate il sito in locale almeno una volta.");
   process.exit(1);

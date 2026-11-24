@@ -10,6 +10,7 @@ data/mail.json
 .env*.local
 .vercel
 tsconfig.tsbuildinfo
+aggiornamento
 Materiale per sito internet
 *.url
 .env*
