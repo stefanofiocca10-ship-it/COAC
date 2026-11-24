@@ -15,7 +15,17 @@ contenuti si carica solo la prima volta: testi, avvisi, foto, documenti e passwo
 Modifiche successive
 --------------------
 Si ricarica solo la cartella sito, tutta intera, al posto di quella gia sul server.
+Poi, sul server, dentro sito, si lancia una volta: bash avvia.sh
 La cartella contenuti che e gia sul server non si tocca.
+
+Dopo la copia, accendere il sito
+--------------------------------
+Sul server, dentro la cartella sito: bash avvia.sh
+Se chiede i permessi: sudo bash avvia.sh
+Fa da solo installazione, preparazione e accensione.
+Il sito resta acceso anche chiudendo la finestra.
+Si apre con l'indirizzo del server, porta 3000.
+Alla prima accensione e dopo ogni nuova copia di sito si rilancia lo stesso comando.
 
 Non caricare mai
 ----------------
