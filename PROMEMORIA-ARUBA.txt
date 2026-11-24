@@ -1,34 +1,53 @@
-Promemoria Aruba
+Istruzioni per Aruba
 Consorzio Opere Agrarie Cravegna
 
-Le modifiche si fanno in Cursor, dentro la cartella sito.
-Poi su Aruba si copia quella cartella. Non serve lanciare comandi.
+Le modifiche alle pagine si fanno in Cursor.
+Su Aruba si copiano le cartelle indicate qui sotto.
+Non serve preparare nulla con dei comandi sul computer.
 
-Prima volta, da caricare
--------------------------
+Le due cartelle
+---------------
+
 sito
-contenuti
+Contiene il programma del sito. Si copia tutta, così com'è.
 
-sito e' una sola cartella. Dentro ci sono gia le pagine e i file del programma.
-contenuti si carica solo la prima volta: testi, avvisi, foto, documenti e password dell'area riservata.
+contenuti
+Contiene testi, avvisi, foto, documenti, messaggi e password
+salvati dagli amministratori.
+
+Prima volta
+-----------
+
+1. Sul server creare una cartella per il sito.
+2. Copiarci dentro le due cartelle sito e contenuti, una accanto all'altra.
+   Devono restare sorelle, non una dentro l'altra.
+3. Entrare nel server e posizionarsi dentro la cartella sito.
+4. Scrivere:
+
+   sudo bash avvia.sh
+
+5. Attendere la fine. Il sito resta acceso anche chiudendo la finestra.
+6. Aprirlo con l'indirizzo del server, porta 3000.
+   Esempio: http://indirizzo-del-server:3000
+
+Sul server deve esserci Node.js, installato una volta sola.
+Se avvia.sh dice che manca, si installa Node.js e si rilancia lo stesso comando.
 
 Modifiche successive
 --------------------
-Si ricarica solo la cartella sito, tutta intera, al posto di quella gia sul server.
-Poi, sul server, dentro sito, si lancia una volta: bash avvia.sh
-La cartella contenuti che e gia sul server non si tocca.
 
-Dopo la copia, accendere il sito
---------------------------------
-Sul server, dentro la cartella sito: bash avvia.sh
-Se chiede i permessi: sudo bash avvia.sh
-Fa da solo installazione, preparazione e accensione.
-Il sito resta acceso anche chiudendo la finestra.
-Si apre con l'indirizzo del server, porta 3000.
-Alla prima accensione e dopo ogni nuova copia di sito si rilancia lo stesso comando.
+Si sostituisce solo la cartella sito, tutta intera.
+La cartella contenuti che è già sul server non si cancella e non si sovrascrive.
 
-Non caricare mai
-----------------
+Poi, dentro sito, si rilancia:
+
+   sudo bash avvia.sh
+
+Cosa non si carica
+------------------
+
+Queste cose stanno fuori da sito e non vanno sul server:
+
 scripts
 Materiale per sito internet
 .env.local
@@ -42,24 +61,5 @@ node_modules
 .vercel
 tsconfig.tsbuildinfo
 
-Queste cose non stanno dentro sito.
-node_modules e .next si creano sul server, non sul computer dentro sito.
-.env.local resta fuori da sito, sul computer.
-Materiale per sito internet sono gli originali grossi.
-
-Elenco di tutta la cartella del progetto
------------------------------------------
-sito                         si, prima volta e a ogni modifica
-contenuti                    si, solo la prima volta
-scripts                      no
-node_modules                 no
-.next                        no
-.vercel                      no
-Materiale per sito internet  no
-.env.local                   no, sta fuori da sito
-.gitignore                   no
-.vercelignore                no
-LEGGIMI.txt                  no
-PROMEMORIA-ARUBA.txt         no
-Collegamento sito COAC.url  no
-tsconfig.tsbuildinfo         no
+node_modules e .next nascono sul server quando parte avvia.sh.
+Non vanno copiati dal computer.

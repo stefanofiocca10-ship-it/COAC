@@ -1,10 +1,1 @@
-Due cartelle.
-
-sito
-Tutto il programma. E' l'unica cartella da ricaricare su Aruba quando si modifica il sito in Cursor.
-
-contenuti
-Il lavoro degli amministratori: testi, avvisi, foto, documenti, messaggi e password.
-Si carica solo la prima volta. Poi su Aruba non si cancella e non si sovrascrive.
-
-L'elenco completo e' in PROMEMORIA-ARUBA.txt.
+Le istruzioni per Aruba sono nel file PROMEMORIA-ARUBA.txt.
