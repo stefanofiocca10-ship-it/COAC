@@ -1,4 +1,8 @@
 import type { NextConfig } from "next";
+import path from "path";
+import { loadEnvConfig } from "@next/env";
+
+loadEnvConfig(path.join(import.meta.dirname, ".."));
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,

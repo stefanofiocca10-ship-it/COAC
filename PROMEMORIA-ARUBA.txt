@@ -19,9 +19,6 @@ La cartella contenuti che e gia sul server non si tocca.
 
 Non caricare mai
 ----------------
-node_modules
-.next
-.vercel
 scripts
 Materiale per sito internet
 .env.local
@@ -30,12 +27,15 @@ Materiale per sito internet
 LEGGIMI.txt
 PROMEMORIA-ARUBA.txt
 Collegamento sito COAC.url
+node_modules
+.next
+.vercel
 tsconfig.tsbuildinfo
 
-node_modules e .next, se compaiono dentro sito, non si copiano: si ricreano sul server.
+Queste cose non stanno dentro sito.
+node_modules e .next si creano sul server, non sul computer dentro sito.
+.env.local resta fuori da sito, sul computer.
 Materiale per sito internet sono gli originali grossi.
-scripts serve solo sul computer.
-.env.local resta sul computer.
 
 Elenco di tutta la cartella del progetto
 -----------------------------------------
@@ -46,7 +46,7 @@ node_modules                 no
 .next                        no
 .vercel                      no
 Materiale per sito internet  no
-.env.local                   no, sta dentro sito ma non si carica
+.env.local                   no, sta fuori da sito
 .gitignore                   no
 .vercelignore                no
 LEGGIMI.txt                  no
