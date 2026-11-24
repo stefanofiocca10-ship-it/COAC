@@ -1,14 +1,14 @@
 Il sito è diviso in due parti.
 
 src
-Il programma: pagine, grafica e funzioni. Questa cartella si aggiorna.
+Il programma: pagine, grafica e funzioni.
+Dopo una modifica in Cursor, su Aruba si ricarica questa cartella.
 
 scripts
-Gli strumenti per preparare un aggiornamento. Si aggiornano insieme a src.
+Strumenti usati sul computer. Su Aruba si ricaricano solo se sono stati modificati.
 
 contenuti
 Il lavoro degli amministratori: testi, avvisi, foto, documenti, messaggi e password.
 Su Aruba questa cartella non si cancella e non si sovrascrive.
 
-Per preparare ciò che va caricato su Aruba si esegue: npm run aggiornamento
-Nasce la cartella aggiornamento. Si copia quella dentro il sito sul server, senza toccare contenuti.
+L'elenco completo di cosa caricare è in PROMEMORIA-ARUBA.txt.

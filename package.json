@@ -6,8 +6,7 @@
     "build": "next build",
     "start": "next start",
     "media": "node scripts/prepare-media.mjs",
-    "seed:vercel": "node scripts/seed-vercel.mjs",
-    "aggiornamento": "node scripts/prepara-aggiornamento.mjs"
+    "seed:vercel": "node scripts/seed-vercel.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.9.0",

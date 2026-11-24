@@ -1,8 +1,10 @@
-Promemoria per il primo caricamento su Aruba
+Promemoria Aruba
 Consorzio Opere Agrarie Cravegna
 
-Caricare la prima volta
------------------------
+Le modifiche si fanno in Cursor. Poi si copiano sul server solo le cartelle e i file elencati qui. Non serve lanciare comandi.
+
+Prima volta, da caricare
+-------------------------
 src
 scripts
 contenuti
@@ -12,52 +14,60 @@ next.config.ts
 tsconfig.json
 next-env.d.ts
 
-La cartella contenuti va caricata solo questa prima volta.
+contenuti si carica solo la prima volta.
 Dentro ci sono testi, avvisi, foto, documenti e la password dell'area riservata.
-Dopo, quando si aggiorna il sito, contenuti non si tocca piu.
 
-Non caricare
-------------
+Modifiche successive
+--------------------
+Si carica la cartella src.
+E' li che finiscono le modifiche alle pagine.
+
+Si caricano anche questi file solo se in Cursor risultano modificati:
+scripts
+package.json
+package-lock.json
+next.config.ts
+tsconfig.json
+next-env.d.ts
+
+contenuti non si carica piu e non si cancella.
+
+Non caricare mai
+----------------
 node_modules
 .next
 .vercel
-aggiornamento
 Materiale per sito internet
 .env.local
 .gitignore
 .vercelignore
 LEGGIMI.txt
+PROMEMORIA-ARUBA.txt
 Collegamento sito COAC.url
 tsconfig.tsbuildinfo
 
-node_modules e .next si ricreano sul server, non si copiano dal computer.
-Materiale per sito internet sono gli originali grossi: le foto gia pronte sono in contenuti.
-.env.local resta sul computer: contiene chiavi di Vercel e della posta, non serve ad Aruba.
+node_modules e .next si ricreano sul server.
+Materiale per sito internet sono gli originali grossi: le foto pronte sono in contenuti.
+.env.local resta sul computer.
 
-Tutto cio che c'e nella cartella del progetto
-----------------------------------------------
-src                          si, prima volta e anche gli aggiornamenti
-scripts                      si, prima volta e anche gli aggiornamenti
+Elenco di tutta la cartella del progetto
+-----------------------------------------
+src                          si, prima volta e a ogni modifica
+scripts                      si la prima volta; dopo solo se e stato modificato
 contenuti                    si, solo la prima volta
-package.json                 si
-package-lock.json           si
-next.config.ts               si
-tsconfig.json                si
-next-env.d.ts                si
+package.json                 si la prima volta; dopo solo se e stato modificato
+package-lock.json           si la prima volta; dopo solo se e stato modificato
+next.config.ts               si la prima volta; dopo solo se e stato modificato
+tsconfig.json                si la prima volta; dopo solo se e stato modificato
+next-env.d.ts                si la prima volta; dopo solo se e stato modificato
 node_modules                 no
 .next                        no
 .vercel                      no
-aggiornamento                no
 Materiale per sito internet  no
 .env.local                   no
 .gitignore                   no
 .vercelignore                no
 LEGGIMI.txt                  no
+PROMEMORIA-ARUBA.txt         no
 Collegamento sito COAC.url  no
 tsconfig.tsbuildinfo         no
-
-Aggiornamenti successivi
-------------------------
-Dal computer del progetto si esegue: npm run aggiornamento
-Si carica solo il contenuto della cartella aggiornamento.
-La cartella contenuti che e gia sul server si lascia com'e.
