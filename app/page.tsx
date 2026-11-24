@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/Chrome";
 import { NoticeCard } from "@/components/Blocks";
-import { MediaBoard } from "@/components/MediaBoard";
 import { paragraphs } from "@/lib/format";
 import { mediaUrl } from "@/lib/files";
 import { presentContent, readContent } from "@/lib/store";
@@ -14,8 +13,6 @@ export default async function HomePage() {
   const notices = publishedNotices(content);
   const images = readyMedia(content, "image");
   const hero = images.find((item) => item.hero) ?? images[0];
-  const gallery = images.filter((item) => item.onHome && item.id !== hero?.id);
-  const videos = readyMedia(content, "video").filter((item) => item.onHome);
 
   return (
     <>
@@ -63,23 +60,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <MediaBoard
-          photos={gallery.map((item) => ({
-            src: mediaUrl(item),
-            alt: item.alt,
-            caption: item.caption,
-          }))}
-          videos={videos.map((item) => ({
-            src: mediaUrl(item),
-            caption: item.caption,
-            poster: hero ? mediaUrl(hero) : undefined,
-            type: item.file.endsWith(".webm") ? "video/webm" : "video/mp4",
-          }))}
-          moreHref="/foto"
-          moreLabel="Tutte le foto e i video"
-        />
-
-        <section className="wrap">
+        <section className="wrap home-paths">
           <div className="tiles">
             <Link className="tile" href="/regolamento">
               <strong>Regolamento</strong>

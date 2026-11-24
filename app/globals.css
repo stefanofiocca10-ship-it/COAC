@@ -598,6 +598,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .tiles { display: grid; gap: 0.9rem; }
+.home-paths { padding-top: 0.4rem; }
+.home-paths .tile {
+  padding: 1.55rem 1.45rem 1.45rem;
+  font-size: 1.15rem;
+  line-height: 1.55;
+}
 .tile {
   display: block;
   padding: 1.2rem 1.25rem;
