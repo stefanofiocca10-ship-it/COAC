@@ -1,42 +1,28 @@
 Promemoria Aruba
 Consorzio Opere Agrarie Cravegna
 
-Le modifiche si fanno in Cursor. Poi si copiano sul server solo le cartelle e i file elencati qui. Non serve lanciare comandi.
+Le modifiche si fanno in Cursor, dentro la cartella sito.
+Poi su Aruba si copia quella cartella. Non serve lanciare comandi.
 
 Prima volta, da caricare
 -------------------------
-src
-scripts
+sito
 contenuti
-package.json
-package-lock.json
-next.config.ts
-tsconfig.json
-next-env.d.ts
 
-contenuti si carica solo la prima volta.
-Dentro ci sono testi, avvisi, foto, documenti e la password dell'area riservata.
+sito e' una sola cartella. Dentro ci sono gia le pagine e i file del programma.
+contenuti si carica solo la prima volta: testi, avvisi, foto, documenti e password dell'area riservata.
 
 Modifiche successive
 --------------------
-Si carica la cartella src.
-E' li che finiscono le modifiche alle pagine.
-
-Si caricano anche questi file solo se in Cursor risultano modificati:
-scripts
-package.json
-package-lock.json
-next.config.ts
-tsconfig.json
-next-env.d.ts
-
-contenuti non si carica piu e non si cancella.
+Si ricarica solo la cartella sito, tutta intera, al posto di quella gia sul server.
+La cartella contenuti che e gia sul server non si tocca.
 
 Non caricare mai
 ----------------
 node_modules
 .next
 .vercel
+scripts
 Materiale per sito internet
 .env.local
 .gitignore
@@ -46,25 +32,21 @@ PROMEMORIA-ARUBA.txt
 Collegamento sito COAC.url
 tsconfig.tsbuildinfo
 
-node_modules e .next si ricreano sul server.
-Materiale per sito internet sono gli originali grossi: le foto pronte sono in contenuti.
+node_modules e .next, se compaiono dentro sito, non si copiano: si ricreano sul server.
+Materiale per sito internet sono gli originali grossi.
+scripts serve solo sul computer.
 .env.local resta sul computer.
 
 Elenco di tutta la cartella del progetto
 -----------------------------------------
-src                          si, prima volta e a ogni modifica
-scripts                      si la prima volta; dopo solo se e stato modificato
+sito                         si, prima volta e a ogni modifica
 contenuti                    si, solo la prima volta
-package.json                 si la prima volta; dopo solo se e stato modificato
-package-lock.json           si la prima volta; dopo solo se e stato modificato
-next.config.ts               si la prima volta; dopo solo se e stato modificato
-tsconfig.json                si la prima volta; dopo solo se e stato modificato
-next-env.d.ts                si la prima volta; dopo solo se e stato modificato
+scripts                      no
 node_modules                 no
 .next                        no
 .vercel                      no
 Materiale per sito internet  no
-.env.local                   no
+.env.local                   no, sta dentro sito ma non si carica
 .gitignore                   no
 .vercelignore                no
 LEGGIMI.txt                  no

@@ -17,11 +17,13 @@ function loadEnv(file) {
   }
 }
 
+loadEnv(path.join(path.resolve(import.meta.dirname, ".."), "sito", ".env.local"));
+loadEnv(path.join(path.resolve(import.meta.dirname, ".."), ".env.local"));
 loadEnv(".env.local");
 loadEnv(".env");
 
 const access = process.env.BLOB_ACCESS === "public" ? "public" : "private";
-const root = process.cwd();
+const root = path.resolve(import.meta.dirname, "..");
 const uploadDir = path.join(root, "contenuti", "uploads");
 const contentFile = path.join(root, "contenuti", "content.json");
 

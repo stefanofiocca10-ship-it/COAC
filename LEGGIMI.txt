@@ -1,14 +1,10 @@
-Il sito è diviso in due parti.
+Due cartelle.
 
-src
-Il programma: pagine, grafica e funzioni.
-Dopo una modifica in Cursor, su Aruba si ricarica questa cartella.
-
-scripts
-Strumenti usati sul computer. Su Aruba si ricaricano solo se sono stati modificati.
+sito
+Tutto il programma. E' l'unica cartella da ricaricare su Aruba quando si modifica il sito in Cursor.
 
 contenuti
 Il lavoro degli amministratori: testi, avvisi, foto, documenti, messaggi e password.
-Su Aruba questa cartella non si cancella e non si sovrascrive.
+Si carica solo la prima volta. Poi su Aruba non si cancella e non si sovrascrive.
 
-L'elenco completo di cosa caricare è in PROMEMORIA-ARUBA.txt.
+L'elenco completo e' in PROMEMORIA-ARUBA.txt.
