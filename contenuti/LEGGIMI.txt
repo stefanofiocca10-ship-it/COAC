@@ -1,0 +1,2 @@
+Qui restano testi, avvisi, foto, documenti, messaggi e password salvati dagli amministratori.
+Questa cartella non va cancellata e non va sovrascritta quando si aggiorna il sito.

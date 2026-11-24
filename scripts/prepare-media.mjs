@@ -6,7 +6,7 @@ import ffmpegPath from "ffmpeg-static";
 
 const root = path.resolve(import.meta.dirname, "..");
 const srcDir = path.join(root, "Materiale per sito internet");
-const outDir = path.join(root, "data", "uploads");
+const outDir = path.join(root, "contenuti", "uploads");
 fs.mkdirSync(outDir, { recursive: true });
 
 const images = [

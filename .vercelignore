@@ -3,5 +3,9 @@ data/uploads
 data/content.json
 data/admin.json
 data/secret.key
+contenuti/uploads
+contenuti/content.json
+contenuti/admin.json
+contenuti/secret.key
 .git
 .env*.local

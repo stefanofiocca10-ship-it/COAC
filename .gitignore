@@ -5,6 +5,11 @@ data/content.json
 data/admin.json
 data/secret.key
 data/mail.json
+contenuti/uploads
+contenuti/content.json
+contenuti/admin.json
+contenuti/secret.key
+contenuti/mail.json
 *.log
 .env
 .env*.local

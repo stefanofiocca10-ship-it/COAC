@@ -22,8 +22,8 @@ loadEnv(".env");
 
 const access = process.env.BLOB_ACCESS === "public" ? "public" : "private";
 const root = process.cwd();
-const uploadDir = path.join(root, "data", "uploads");
-const contentFile = path.join(root, "data", "content.json");
+const uploadDir = path.join(root, "contenuti", "uploads");
+const contentFile = path.join(root, "contenuti", "content.json");
 
 const blobReady = process.env.BLOB_READ_WRITE_TOKEN || (process.env.BLOB_STORE_ID && process.env.VERCEL_OIDC_TOKEN);
 if (!blobReady) {
@@ -46,7 +46,7 @@ if (alreadyThere && !initial) {
 }
 
 if (!fs.existsSync(contentFile)) {
-  console.error("Manca data/content.json. Avviate il sito in locale almeno una volta.");
+  console.error("Manca contenuti/content.json. Avviate il sito in locale almeno una volta.");
   process.exit(1);
 }
 
@@ -111,7 +111,7 @@ await put("coac/content.json", JSON.stringify(content, null, 2), {
 });
 console.log("contenuti salvati");
 
-const adminFile = path.join(root, "data", "admin.json");
+const adminFile = path.join(root, "contenuti", "admin.json");
 if (fs.existsSync(adminFile)) {
   await put("coac/admin.json", fs.readFileSync(adminFile), {
     access,
@@ -123,7 +123,7 @@ if (fs.existsSync(adminFile)) {
   console.log("accesso salvato");
 }
 
-const secretFile = path.join(root, "data", "secret.key");
+const secretFile = path.join(root, "contenuti", "secret.key");
 if (fs.existsSync(secretFile)) {
   await put("coac/secret.txt", fs.readFileSync(secretFile, "utf8").trim(), {
     access,

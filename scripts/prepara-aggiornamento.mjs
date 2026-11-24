@@ -6,7 +6,7 @@ const out = path.join(root, "aggiornamento");
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
 
-for (const dir of ["app", "components", "lib", "scripts"]) {
+for (const dir of ["src", "scripts"]) {
   fs.cpSync(path.join(root, dir), path.join(out, dir), { recursive: true });
 }
 
@@ -17,15 +17,16 @@ for (const file of ["package.json", "package-lock.json", "next.config.ts", "tsco
 
 fs.writeFileSync(
   path.join(out, "LEGGIMI.txt"),
-  [
-    "Aggiornamento del sito.",
-    "",
-    "Copiate queste cartelle dentro il sito che è già sul server.",
-    "Non cancellate la cartella data.",
-    "Lì restano testi, avvisi, foto, documenti, messaggi e password messi dagli amministratori.",
-    "",
-  ].join("\n"),
+    [
+      "Aggiornamento del programma.",
+      "",
+      "Copiate sul server le cartelle src e scripts, e i file package.json, package-lock.json, next.config.ts, tsconfig.json.",
+      "",
+      "Non cancellate e non sovrascrivete la cartella contenuti.",
+      "Lì restano testi, avvisi, foto, documenti, messaggi e password degli amministratori.",
+      "",
+    ].join("\n"),
 );
 
 console.log("Pacchetto pronto nella cartella aggiornamento.");
-console.log("Non include testi, avvisi, foto né password.");
+console.log("Contiene src e scripts. Non contiene la cartella contenuti.");
