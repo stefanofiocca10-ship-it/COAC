@@ -122,7 +122,6 @@ Materiale per sito internet
 .env.local
 .gitignore
 .vercelignore
-LEGGIMI.txt
 PROMEMORIA-ARUBA.txt
 Collegamento sito COAC.url
 node_modules
