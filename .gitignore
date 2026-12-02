@@ -10,6 +10,7 @@ contenuti/content.json
 contenuti/admin.json
 contenuti/secret.key
 contenuti/mail.json
+contenuti/password-iniziale.txt
 *.log
 .env
 .env*.local

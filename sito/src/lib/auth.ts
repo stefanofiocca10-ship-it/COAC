@@ -1,6 +1,7 @@
 import { randomBytes, scrypt as scryptCb, timingSafeEqual } from "crypto";
 import { promisify } from "util";
 import fs from "fs";
+import path from "path";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import type { AdminAccount } from "./types";
@@ -83,11 +84,14 @@ export async function writeAdmin(account: AdminAccount) {
 export async function ensureAdmin() {
   const existing = await readAdmin();
   if (existing) return existing;
+  const password = randomBytes(9).toString("base64url");
   const account: AdminAccount = {
     username: "admin",
-    passwordHash: await hashPassword("Cravegna.1967"),
+    passwordHash: await hashPassword(password),
   };
   await writeAdmin(account);
+  fs.mkdirSync(dataDir, { recursive: true });
+  fs.writeFileSync(path.join(dataDir, "password-iniziale.txt"), `utente: admin\npassword: ${password}\n`, { mode: 0o600 });
   return account;
 }
 
