@@ -1,1 +1,1 @@
-Le istruzioni per Aruba sono nel file PROMEMORIA-ARUBA.txt.
+Le istruzioni, passo per passo, sono nel file PROMEMORIA-ARUBA.txt.

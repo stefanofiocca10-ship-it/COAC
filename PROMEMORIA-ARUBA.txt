@@ -1,52 +1,121 @@
-Istruzioni per Aruba
+Istruzioni per mettere il sito su Aruba
 Consorzio Opere Agrarie Cravegna
 
-Le modifiche alle pagine si fanno in Cursor.
-Su Aruba si copiano le cartelle indicate qui sotto.
-Non serve preparare nulla con dei comandi sul computer.
+Leggete dall'inizio alla fine, un passo per volta.
+Non serve essere esperti. Non si lanciano comandi sul proprio computer:
+le pagine si modificano in Cursor, sul server si copia una cartella.
 
-Le due cartelle
----------------
+Cosa tenere a portata di mano
+-----------------------------
 
-sito
-Contiene il programma del sito. Si copia tutta, così com'è.
+1. L'indirizzo del server. È un numero che Aruba manda per email
+   dopo l'acquisto, per esempio 192.0.2.10. Si chiama indirizzo IP.
+2. La password del server. È quella scelta al momento dell'acquisto,
+   insieme al nome utente root. Non è la password del sito.
+3. Dal progetto servono solo due cartelle: sito e contenuti.
+   Stanno una accanto all'altra.
 
-contenuti
-Contiene testi, avvisi, foto, documenti, messaggi e password
-salvati dagli amministratori.
+Non copiate tutta la cartella del progetto.
+Dentro sito non ci sono pezzi da togliere: si copia tutta.
 
-Prima volta
------------
+Prima volta: copiare le cartelle
+---------------------------------
 
-1. Sul server creare una cartella per il sito.
-2. Copiarci dentro le due cartelle sito e contenuti, una accanto all'altra.
-   Devono restare sorelle, non una dentro l'altra.
-3. Entrare nel server e posizionarsi dentro la cartella sito.
-4. Scrivere:
+1. Sul computer installate FileZilla, se non c'è già.
+   Si scarica da https://filezilla-project.org
+   Scegliete FileZilla Client.
 
+2. Aprite FileZilla. In alto compilate:
+   Host: l'indirizzo IP del server
+   Nome utente: root
+   Password: la password del server
+   Porta: 22
+   Poi premete Connessione rapida.
+
+3. Se chiede se fidarsi del server, rispondete sì.
+
+4. A destra vedete il server. A sinistra il vostro computer.
+   Sul server aprite la cartella root.
+   Lì create una cartella nuova e chiamatela coac.
+   Tasto destro, Crea cartella, nome: coac. Entrateci.
+
+5. A sinistra trovate la cartella del progetto.
+   Trascinate a destra, dentro coac, solo queste due cartelle:
+   sito
+   contenuti
+
+   Devono restare una accanto all'altra, così:
+   coac / sito
+   coac / contenuti
+
+   contenuti non va messa dentro sito.
+
+6. Attendete che il trasferimento finisca.
+   In basso non devono restare file in coda.
+
+Prima volta: accendere il sito
+-------------------------------
+
+1. Aprite il Terminale del computer.
+   Su Windows: cercate "PowerShell" nel menu Start e apritelo.
+   Su Mac: cercate "Terminale".
+
+2. Scrivete questa riga, mettendo l'indirizzo vero al posto di INDIRIZZO,
+   poi premete Invio:
+
+   ssh root@INDIRIZZO
+
+   Esempio: ssh root@192.0.2.10
+
+3. Se chiede se continuare, scrivete yes e premete Invio.
+4. Incollate la password del server e premete Invio.
+   Mentre la scrivete non si vede nulla: è normale.
+
+5. Quando compare una riga che finisce con # siete dentro il server.
+   Scrivete questi due comandi, uno per volta, e premete Invio dopo ognuno:
+
+   cd /root/coac/sito
    sudo bash avvia.sh
 
-5. Attendere la fine. Il sito resta acceso anche chiudendo la finestra.
-6. Aprirlo con l'indirizzo del server, porta 3000.
-   Esempio: http://indirizzo-del-server:3000
+6. Attendete. Può volerci alcuni minuti.
+   Non chiudete la finestra prima della scritta finale.
+   Se dice che manca Node.js, scrivete questi due comandi e poi
+   rilanciate sudo bash avvia.sh :
 
-Sul server deve esserci Node.js, installato una volta sola.
-Se avvia.sh dice che manca, si installa Node.js e si rilancia lo stesso comando.
+   sudo apt update
+   sudo apt install -y nodejs npm
 
-Modifiche successive
---------------------
+7. Quando dice che il sito è acceso, aprite il browser e andate a:
 
-Si sostituisce solo la cartella sito, tutta intera.
-La cartella contenuti che è già sul server non si cancella e non si sovrascrive.
+   http://INDIRIZZO:3000
 
-Poi, dentro sito, si rilancia:
+   Mettete l'indirizzo IP vero al posto di INDIRIZZO.
+   Esempio: http://192.0.2.10:3000
 
+8. Si può chiudere la finestra. Il sito resta acceso.
+
+Le volte dopo, quando il sito è stato modificato
+-------------------------------------------------
+
+1. In FileZilla collegatevi come la prima volta.
+2. A destra entrate in /root/coac
+3. Cancellate solo la cartella sito che sta sul server.
+   Non cancellate contenuti.
+4. Trascinate dal computer la cartella sito nuova, dentro coac.
+5. Nel Terminale entrate di nuovo con ssh root@INDIRIZZO
+6. Scrivete di nuovo:
+
+   cd /root/coac/sito
    sudo bash avvia.sh
 
-Cosa non si carica
-------------------
+7. Ricaricate la pagina nel browser.
 
-Queste cose stanno fuori da sito e non vanno sul server:
+contenuti non si ricopia. Lì ci sono testi, avvisi, foto,
+documenti e password messi da chi usa l'area riservata.
+Se la si sovrascrive, quel lavoro si perde.
+
+Cosa non va mai copiato sul server
+-----------------------------------
 
 scripts
 Materiale per sito internet
@@ -61,5 +130,5 @@ node_modules
 .vercel
 tsconfig.tsbuildinfo
 
-node_modules e .next nascono sul server quando parte avvia.sh.
-Non vanno copiati dal computer.
+Queste cose non stanno dentro la cartella sito.
+node_modules e .next li crea da solo avvia.sh, sul server.
